@@ -136,6 +136,7 @@ a:active {
   padding: 0.5rem 0.75rem;
   border-radius: 999px;
   text-decoration: none;
+  transition: background-color 0.2s;
 }
 
 /* Highlights a navigation pill on hover. */
@@ -168,6 +169,7 @@ a:active {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 /* Uses the gold palette color to distinguish primary actions. */
@@ -175,6 +177,13 @@ a:active {
   border-color: var(--gold);
   background-color: var(--gold);
   color: var(--brown-dark);
+}
+
+/* Gives primary buttons a contrasting hover color for the transition. */
+.btn-primary:hover {
+  border-color: var(--brown-dark);
+  background-color: var(--brown-dark);
+  color: #fff;
 }
 
 /* ---------- Main sections ---------- */
@@ -425,5 +434,47 @@ main > section {
   .menu-table th:nth-child(2),
   .menu-table td:nth-child(2) {
     display: none;
+  }
+}
+
+/* Prints a clean menu by removing screen-only navigation and booking UI. */
+@media print {
+  .site-header,
+  .hero,
+  .booking-form {
+    display: none;
+  }
+
+  /* Keeps the printed page and menu on a white background with black text. */
+  body,
+  .menu,
+  .menu-table {
+    background-color: #fff;
+    color: #000;
+  }
+
+  /* Keeps the menu title black instead of using the screen palette. */
+  .menu h2 {
+    color: #000;
+  }
+
+  /* Removes the colored heading accent from the printed menu. */
+  .menu h2::after {
+    background-color: #000;
+  }
+
+  /* Overrides screen header, stripe, and hover fills for printing. */
+  .menu-table thead,
+  .menu-table tbody tr:nth-child(even),
+  .menu-table tbody tr:hover {
+    background-color: #fff;
+    color: #000;
+  }
+
+  /* Ensures printed menu text and cell borders remain black. */
+  .menu-table th,
+  .menu-table td {
+    border-color: #000;
+    color: #000;
   }
 }
